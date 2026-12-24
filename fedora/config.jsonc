@@ -1,0 +1,170 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+    "logo": {
+        "type": "kitty",
+        "source": "~/.config/fastfetch/images/artwork.png",
+        "width": 42,
+        "padding": {
+            "top": 2,
+            "left": 1,
+            "right": 4
+        }
+    },
+
+    "display": {
+        "separator": " │ ",
+        "key": {
+            "width": 16
+        },
+        "temp": {
+            "unit": "C",
+            "ndigits": 1
+        }
+    },
+
+    "modules": [
+        {
+            "type": "title",
+            "format": "{host-name-colored}"
+        },
+        "break",
+
+        // SYSTEM
+        {
+            "type": "custom",
+            "format": "{#keys}{#1}╭── SYSTEM ──────────────────────────"
+        },
+        {
+            "type": "os",
+            "key": "├ {icon} OS      "
+        },
+        {
+            "type": "kernel",
+            "key": "├ {icon} Kernel  "
+        },
+        {
+            "type": "disk",
+            "key": "├ 󰃭 OS Age  ",
+            "folders": "/",
+            "format": "{days} days ({create-time:10})"
+        },
+        {
+            "type": "packages",
+            "key": "├ {icon} Packages"
+        },
+        {
+            "type": "shell",
+            "key": "├ {icon} Shell   "
+        },
+        {
+            "type": "uptime",
+            "key": "╰ {icon} Uptime  "
+        },
+
+        "break",
+
+        // HARDWARE
+        {
+            "type": "custom",
+            "format": "{#keys}{#1}╭── HARDWARE ────────────────────────"
+        },
+        {
+            "type": "host",
+            "key": "├ {icon} Machine "
+        },
+        {
+            "type": "cpu",
+            "key": "├ {icon} CPU     ",
+            "temp": true
+        },
+        {
+            "type": "gpu",
+            "key": "├ {icon} GPU     ",
+            "temp": true,
+            "format": "{name}{?temperature} - {temperature}{?} [{type}]{?driver} ({driver}){?}"
+        },
+        {
+            "type": "battery",
+            "key": "├ {icon} Battery "
+        },
+        {
+            "type": "memory",
+            "key": "├ {icon} Memory  ",
+            "percent": {
+                "type": ["bar", "bar-monochrome", "num", "num-color"]
+            }
+        },
+        {
+            "type": "swap",
+            "key": "├ {icon} Swap    ",
+            "percent": {
+                "type": ["bar", "bar-monochrome", "num", "num-color"]
+            }
+        },
+        {
+            "type": "disk",
+            "key": "╰ {icon} Disk    ",
+            "folders": "/",
+            "percent": {
+                "type": ["bar", "bar-monochrome", "num", "num-color"]
+            }
+        },
+
+        "break",
+
+        // DESKTOP
+        {
+            "type": "custom",
+            "format": "{#keys}{#1}╭── DESKTOP ─────────────────────────"
+        },
+        {
+            "type": "de",
+            "key": "├ {icon} Desktop "
+        },
+        {
+            "type": "wm",
+            "key": "├ {icon} Session "
+        },
+        {
+            "type": "display",
+            "key": "├ {icon} Display "
+        },
+        {
+            "type": "terminal",
+            "key": "╰ {icon} Terminal"
+        },
+
+        "break",
+
+        // NETWORK & MEDIA
+        {
+            "type": "custom",
+            "format": "{#keys}{#1}╭── NETWORK & MEDIA ─────────────────"
+        },
+        {
+            "type": "localip",
+            "key": "├ {icon} Local IP",
+            "showIpv4": true,
+            "showIpv6": false,
+            "showMac": false,
+            "format": "{ipv4} ({ifname})"
+        },
+        {
+            "type": "sound",
+            "key": "├ {icon} Audio   "
+        },
+        {
+            "type": "media",
+            "key": "╰ {icon} Playing ",
+            "format": "{?artist}{artist} - {?}{title}{?progress} - {progress}{?}{?progress-num} ({progress-num}){?}{?status} [{status}]{?}"
+        },
+
+        "break",
+
+        {
+            "type": "colors",
+            "symbol": "circle"
+        }
+    ]
+}

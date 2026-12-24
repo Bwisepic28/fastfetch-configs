@@ -1,0 +1,117 @@
+{
+    "$schema": "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/2.40.4/doc/json_schema.json",
+
+    "logo": {
+        "type": "kitty",
+        "source": "~/.config/fastfetch/images/artwork.png",
+        "width": 38,
+        "padding": {
+            "top": 2,
+            "left": 1,
+            "right": 4
+        }
+    },
+
+    "display": {
+        "separator": " │ ",
+        "key": {
+            "width": 16
+        },
+        "temp": {
+            "unit": "C",
+            "ndigits": 1
+        },
+        "showErrors": true
+    },
+
+    "modules": [
+        {
+            "type": "title",
+            "format": "{host-name-colored}"
+        },
+        "break",
+
+        // SYSTEM
+        {
+            "type": "custom",
+            "format": "{#keys}{#1}╭── SYSTEM ──────────────────────────"
+        },
+        {
+            "type": "os",
+            "key": "├ {icon} OS      "
+        },
+        {
+            "type": "kernel",
+            "key": "├ {icon} Kernel  "
+        },
+        {
+            "type": "disk",
+            "key": "├ 󰃭 OS Age  ",
+            "folders": "/",
+            "format": "{days} days ({create-time:10})"
+        },
+        {
+            "type": "packages",
+            "key": "├ {icon} Packages"
+        },
+        {
+            "type": "shell",
+            "key": "├ {icon} Shell   "
+        },
+        {
+            "type": "uptime",
+            "key": "╰ {icon} Uptime  "
+        },
+
+        "break",
+
+        // HARDWARE
+        {
+            "type": "custom",
+            "format": "{#keys}{#1}╭── HARDWARE ────────────────────────"
+        },
+        {
+            "type": "host",
+            "key": "├ {icon} Machine "
+        },
+        {
+            "type": "cpu",
+            "key": "├ {icon} CPU     ",
+            "temp": true
+        },
+        {
+            "type": "battery",
+            "key": "├ {icon} Battery "
+        },
+        {
+            "type": "memory",
+            "key": "├ {icon} Memory  ",
+            "percent": {
+                "type": ["bar", "bar-monochrome", "num", "num-color"]
+            }
+        },
+        {
+            "type": "swap",
+            "key": "├ {icon} Swap    ",
+            "percent": {
+                "type": ["bar", "bar-monochrome", "num", "num-color"]
+            }
+        },
+        {
+            "type": "disk",
+            "key": "╰ {icon} Disk    ",
+            "format": "",
+            "folders": "/",
+            "percent": {
+                "type": ["bar", "bar-monochrome", "num", "num-color"]
+            }
+        },
+
+        "break",
+
+        {
+            "type": "colors",
+            "symbol": "circle"
+        }
+    ]
+}
